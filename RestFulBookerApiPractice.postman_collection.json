@@ -1,0 +1,272 @@
+{
+  "info": {
+    "_postman_id": "af2f3b65-50a0-4b63-bc6e-946b9cc9c32b",
+    "name": "RestFulBookerApiPractice",
+    "description": "## RestFul Booker API – Practice Collection\n\nThis collection is a hands-on practice workspace for exploring and testing the **[Restful Booker API](https://restful-booker.herokuapp.com)** — a publicly available REST API commonly used for learning API testing fundamentals.\n\n### Purpose\nThe collection is designed to help build familiarity with core REST API operations, including:\n\n- **Authentication** – Generating auth tokens via the `/auth` endpoint\n- **Booking Management** – Creating, retrieving, updating, and deleting hotel bookings\n- **CRUD Operations** – Practicing `GET`, `POST`, `PUT`, `PATCH`, and `DELETE` HTTP methods\n\n### Base URL\n```\nhttps://restful-booker.herokuapp.com\n```\n\n### Intended Use\n- Practice writing API requests and test scripts\n- Explore request/response structures of a real-world-style REST API\n- Build confidence with Postman features such as variables, environments, and test assertions\n\n---\n\nThe task is complete when the collection description has been successfully updated.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40945316"
+  },
+  "item": [
+    {
+      "name": "UserLogin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let JsonData=pm.response.json();\r",
+              "let token=JsonData.token;\r",
+              "pm.collectionVariables.set(\"token\",token);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\" : \"admin\",\r\n    \"password\" : \"password123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseUrl}}/auth",
+          "host": [
+            "{{BaseUrl}}"
+          ],
+          "path": [
+            "auth"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetBooking",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BaseUrl}}/booking",
+          "host": [
+            "{{BaseUrl}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CreateBooking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let jsonData = pm.response.json();",
+              "let Bookingid = jsonData.bookingid;",
+              "let FirstName = jsonData.booking.firstname;",
+              "let LastName = jsonData.booking.lastname;",
+              "let TotalPrice = jsonData.booking.totalprice;",
+              "",
+              "pm.collectionVariables.set(\"BookingId\", Bookingid);",
+              "pm.collectionVariables.set(\"FirstName\", FirstName);",
+              "pm.collectionVariables.set(\"LastName\", LastName);",
+              "pm.collectionVariables.set(\"TotalPrice\", TotalPrice);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstname\" : \"Jim\",\r\n    \"lastname\" : \"Brown\",\r\n    \"totalprice\" : 111,\r\n    \"depositpaid\" : true,\r\n    \"bookingdates\" : {\r\n        \"checkin\" : \"2018-01-01\",\r\n        \"checkout\" : \"2019-01-01\"\r\n    },\r\n    \"additionalneeds\" : \"Breakfast\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseUrl}}/booking",
+          "host": [
+            "{{BaseUrl}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UpdateBooking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Cookie",
+            "value": "token={{token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstname\" : \"Rezwanul\",\r\n    \"lastname\" : \"Brown\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseUrl}}/booking/{{BookingId}}",
+          "host": [
+            "{{BaseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{BookingId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Cookie",
+            "value": "token=18174c60ee8781d",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/booking/3698",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "3698"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "BookingId",
+      "value": ""
+    },
+    {
+      "key": "FirstName",
+      "value": ""
+    },
+    {
+      "key": "LastName",
+      "value": ""
+    },
+    {
+      "key": "TotalPrice",
+      "value": ""
+    },
+    {
+      "key": "BaseUrl",
+      "value": ""
+    }
+  ]
+}
